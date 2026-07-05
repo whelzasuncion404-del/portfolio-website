@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Althea Jane Asuncion — Dev Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@500;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f6efe0;
+  --accent: #6b4f2b;
+  --muted: #8c6f4b;
+  --card: #fffaf0;
+  --ink: #2b2620;
+  --shadow: rgba(43, 38, 32, 0.15);
+  --max-width: 1100px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  overflow-x: hidden; /* Prevents horizontal scroll */
+  font-family: "Cormorant Garamond", serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg), #efe7d0);
+  scroll-behavior: smooth;
+}
+
+.page {
+  width: 95%;
+  max-width: var(--max-width);
+  margin: 40px auto;
+  padding: 32px;
+  background: linear-gradient(180deg, var(--card), #fff);
+  box-shadow: 0 10px 30px var(--shadow);
+  border-radius: 16px;
+  border: 1px solid rgba(107, 79, 43, 0.08);
+  display: flex;
+  flex-direction: column;
+  min-height: 90vh;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header { text-align: center; margin-bottom: 16px; }
+
+.brand { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+.sigil {
+  width: 70px; height: 70px; border-radius: 12px;
+  background: linear-gradient(135deg, #f0e6d1, #e6dbc2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; color: var(--accent);
+  box-shadow: inset 0 -6px 12px rgba(107, 79, 43, 0.06), 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+h1 { font-family: "Cinzel", serif; font-size: clamp(24px, 5vw, 30px); color: var(--accent); }
+
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 10px; }
+
+nav a {
+  text-decoration: none; color: var(--muted); font-weight: 600;
+  transition: all 0.3s ease; border-bottom: 2px solid transparent; padding: 4px 6px;
+}
+
+nav a:hover { color: var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-2px); }
+
+.layout { display: grid; grid-template-columns: 250px 1fr; gap: 24px; flex: 1; margin-top: 22px; }
+
+.sidebar {
+  background: linear-gradient(180deg, #fff7ef, #f8f0e6);
+  padding: 20px; border-radius: 12px; border: 1px solid rgba(107, 79, 43, 0.06);
+  position: sticky; top: 20px; align-self: start;
+}
+
+.sidebar h3 { font-size: 18px; color: var(--accent); margin-bottom: 12px; }
+.toc { list-style: none; }
+.toc li { margin: 8px 0; }
+.toc a { text-decoration: none; color: var(--muted); transition: color 0.3s ease; }
+.toc a:hover { color: var(--accent); }
+
+main { padding: 12px; min-width: 0; } /* Crucial for grid responsiveness */
+
+section.hero, section.card {
+  background: #fff; padding: 20px; border-radius: 10px; margin-bottom: 18px;
+  border: 1px solid rgba(107, 79, 43, 0.04); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.hero { background: linear-gradient(90deg, rgba(107,79,43,0.04), rgba(107,79,43,0.02)); }
+.hero h2 { font-size: 22px; color: var(--accent); margin-bottom: 8px; }
+h3 { margin-top: 0; color: var(--accent); }
+p.lead { font-size: 15px; color: #3c3025; line-height: 1.6; }
+
+pre {
+  background: #0f1720; color: #d9f0ff; padding: 14px;
+  border-radius: 8px; overflow-x: auto; font-family: "Roboto Mono", monospace; font-size: 13px;
+  max-width: 100%; word-break: break-all;
+}
+
+code { font-family: "Roboto Mono", monospace; background: rgba(107,79,43,0.08); padding: 2px 5px; border-radius: 4px; }
+ul { margin-left: 20px; line-height: 1.7; }
+footer { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(107,79,43,0.05); text-align: center; color: var(--muted); }
+
+@media (max-width: 900px) { 
+  .layout { grid-template-columns: 1fr; } 
+  .sidebar { position: static; margin-bottom: 20px; } 
+  .page { margin: 10px auto; padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+<header>
+  <div class="brand">
+    <div class="sigil">⚡</div>
+    <h1>WHELZ SKILLS</h1>
+  </div>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="#about">About</a>
+    <a href="#tech-stack">Tech Stack</a>
+    <a href="#projects">Projects</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Contents</h3>
+    <ul class="toc">
+      <li><a href="index.html">Back to Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#tech-stack">HTML & JavaScript</a></li>
+      <li><a href="#projects">Key Projects</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section id="about" class="hero">
+      <h2>About Me</h2>
+      <p class="lead">I am a Computer Science student dedicated to bridging the gap between structure and interactivity. I build the skeleton with <b>HTML</b> and bring it to life with <b>JavaScript</b>.</p>
+    </section>
+
+    <section id="tech-stack" class="card">
+      <h3>Core Expertise</h3>
+      <p><b>HTML:</b> Creating semantic, accessible foundations.</p>
+      <pre><code>&lt;button id="actionBtn"&gt;Click Me&lt;/button&gt;</code></pre>
+      <p style="margin-top:15px;"><b>JavaScript:</b> Handling logic, events, and dynamic user interfaces.</p>
+      <pre><code>document.getElementById('actionBtn').addEventListener('click', () => {
+  console.log('Interactivity enabled!');
+});</code></pre>
+    </section>
+
+    <section id="projects" class="card">
+      <h3>Key Projects</h3>
+      <ul>
+        <li><b>Farmart:</b> Dynamic marketplace logic using JS for inventory management.</li>
+        <li><b>PlastoCraft:</b> Interactive waste-tracking forms and data validation.</li>
+        <li><b>CodeQuest:</b> Real-time responsive designs with interactive challenges.</li>
+      </ul>
+    </section>
+
+    <footer>⚡ © All Rights Reserved 2026</footer>
+  </main>
+</div>
+</div>
+</body>
+</html>

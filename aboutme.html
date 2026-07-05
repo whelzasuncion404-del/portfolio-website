@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whelz Asuncion — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@500;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f6efe0;
+            --accent: #6b4f2b;
+            --muted: #8c6f4b;
+            --card: #fffaf0;
+            --ink: #2b2620;
+            --shadow: rgba(43, 38, 32, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: "Cormorant Garamond", serif; 
+            color: var(--ink); 
+            background: linear-gradient(180deg, var(--bg), #efe7d0); 
+            padding: 10px; /* Reduced for mobile */
+            padding-top: 100px;
+        }
+
+        .page { max-width: 1100px; margin: 0 auto; padding: 20px; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px var(--shadow); }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(107, 79, 43, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        h1 { font-family: "Cinzel", serif; font-size: clamp(28px, 8vw, 40px); color: var(--accent); }
+
+        nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+        nav a { text-decoration: none; color: var(--muted); font-weight: 600; padding: 5px; }
+
+        .card { background: var(--card); padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(107, 79, 43, 0.1); opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .card.visible { opacity: 1; transform: translateY(0); }
+
+        h2 { color: var(--accent); margin-bottom: 15px; }
+
+        /* Responsive Grids */
+        .project-grid, .bio-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+        }
+
+        .project-item, .bio-item { background: white; padding: 20px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.05); }
+
+        .btn { display: inline-block; padding: 12px 25px; background: var(--accent); color: white; text-decoration: none; border-radius: 5px; margin-top: 15px; }
+        
+        footer { text-align: center; margin-top: 40px; color: var(--muted); padding: 20px; }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 600px) {
+            body { padding: 5px; padding-top: 80px; }
+            .page { padding: 15px; border-radius: 0; }
+            h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page">
+    <header>
+        <h1>WHELZ ASUNCION</h1>
+        <p>Computer Science Student | Cagayan State University</p>
+        <nav>
+            <a href="index.html">🏠 Home</a>
+            <a href="#about">About</a>
+            <a href="#hobbies">Profile</a>
+            <a href="#projects">Projects</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="card">
+            <h2>About Me</h2>
+            <p>Passionate Computer Science student focused on full-stack development. I enjoy transforming complex ideas into elegant, user-friendly digital experiences.</p>
+            <a href="#hobbies" class="btn">Get to know me more</a>
+        </section>
+
+        <section id="hobbies" class="card">
+            <h2>Get to Know Me</h2>
+            <div class="bio-grid">
+                <div class="bio-item">
+                    <h3>🎨 Talents & Skills</h3>
+                    <p>Beyond coding, I am a creative designer who enjoys UI/UX prototyping. I have a sharp eye for detail, which I use to create visually appealing and responsive interfaces.</p>
+                </div>
+                <div class="bio-item">
+                    <h3>🎧 Hobbies</h3>
+                    <p>I find inspiration in pop culture—specifically the work and branding of Taylor Swift—which often fuels my creative process. I am also an active President for ACE.</p>
+                </div>
+                <div class="bio-item">
+                    <h3>🌱 Interests</h3>
+                    <p>I am deeply passionate about social and environmental sustainability, focusing on solving real-world problems like waste management and agricultural trade.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="card">
+            <h2>Featured Projects</h2>
+            <div class="project-grid">
+                <div class="project-item">
+                    <h3>CodeQuest</h3>
+                    <p>Peer-to-peer tutoring platform for coding challenges.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Farmart</h3>
+                    <p>Digital marketplace connecting farmers and buyers.</p>
+                </div>
+                <div class="project-item">
+                    <h3>PlastoCraft</h3>
+                    <p>Sustainability project focusing on recycling and waste monetization.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>© All rights reserved 2026</footer>
+</div>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
